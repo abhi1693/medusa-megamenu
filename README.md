@@ -28,13 +28,19 @@ Validated with Medusa **2.22.1**, UI **4.2.8**, React **18.3.1** and Node.js **2
 
 ## Install
 
-The package has not yet been published to npm. Install a reviewed source revision:
+Install the prebuilt package from npm.
+
+```sh
+npm install @abhi1693/medusa-megamenu@0.0.2
+```
+
+To install from source, pin a reviewed commit.
 
 ```sh
 npm install 'git+https://github.com/abhi1693/medusa-megamenu.git#<commit>'
 ```
 
-The Git dependency runs `prepare` to build the server and Admin extension and include the native migration snapshot. Review and allow the source dependency's build scripts according to your package manager's install-script policy. A reviewed built archive can also be installed with `npm install /path/to/abhi1693-medusa-megamenu-0.0.1.tgz`.
+The Git dependency runs `prepare` to build the server and Admin extension and include the native migration snapshot. Review and allow the source dependency's build scripts according to your package manager's install-script policy. A reviewed built archive can also be installed with `npm install /path/to/abhi1693-medusa-megamenu-0.0.2.tgz`.
 
 Add the plugin to the application's existing `plugins` array in `medusa-config.ts`:
 
