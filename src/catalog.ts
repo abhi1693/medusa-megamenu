@@ -4,25 +4,28 @@ import {
   MedusaError,
 } from "@medusajs/framework/utils";
 import type { MenuInput, Target } from "./validation";
-export async function nativeGroup(
+export async function nativeGroups(
   scope: MedusaContainer,
-  target: Target,
+  type: Target["type"],
+  ids: string[],
   publicOnly: boolean,
 ) {
-  const category = target.type === "category";
+  if (!ids.length) return [];
+  const category = type === "category";
   const { data } = await scope.resolve(ContainerRegistrationKeys.QUERY).graph({
     entity: category ? "product_category" : "product_collection",
     fields: category
       ? ["id", "name", "handle", "is_active", "is_internal"]
       : ["id", "title", "handle"],
+    pagination: { take: ids.length },
     filters: {
-      id: target.id,
+      id: ids,
       ...(category && publicOnly
         ? { is_active: true, is_internal: false }
         : {}),
     },
   });
-  return data[0];
+  return data;
 }
 export async function groupProducts(
   scope: MedusaContainer,
@@ -76,7 +79,7 @@ export async function validateCatalog(scope: MedusaContainer, menu: MenuInput) {
     ...(menu.shop_all ? [menu.shop_all] : []),
   ];
   for (const target of targets) {
-    if (!(await nativeGroup(scope, target, false)))
+    if (!(await nativeGroups(scope, target.type, [target.id], false)).length)
       throw new MedusaError(
         MedusaError.Types.INVALID_DATA,
         `Unknown ${target.type}: ${target.id}`,
