@@ -1,5 +1,5 @@
 import type { MedusaContainer } from "@medusajs/framework/types";
-import { nativeGroup, groupProducts } from "./catalog";
+import { nativeGroups, groupProducts } from "./catalog";
 import type { MenuInput, Target, Tile } from "./validation";
 export type NativeTarget = Target & { handle: string; label: string };
 export type ProductCard = {
@@ -21,19 +21,25 @@ export type StoreMenu = {
   shop_all: NativeTarget | null;
   sections: StoreSection[];
 };
-async function resolveTarget(
-  scope: MedusaContainer,
-  target: Target,
-): Promise<NativeTarget | null> {
-  const g: any = await nativeGroup(scope, target, true);
-  return g
-    ? {
-        type: target.type,
-        id: g.id,
-        handle: g.handle,
-        label: g.name ?? g.title,
+async function publicTargets(scope: MedusaContainer, targets: Target[]) {
+  const resolved = new Map<string, NativeTarget>();
+  await Promise.all(
+    (["category", "collection"] as const).map(async (type) => {
+      const ids = [
+        ...new Set(targets.filter((t) => t.type === type).map((t) => t.id)),
+      ];
+      for (const group of await nativeGroups(scope, type, ids, true)) {
+        resolved.set(type + ":" + group.id, {
+          type,
+          id: group.id,
+          handle: group.handle,
+          label: group.name ?? group.title,
+        });
       }
-    : null;
+    }),
+  );
+  return (target: Target) =>
+    resolved.get(target.type + ":" + target.id) ?? null;
 }
 export async function resolveMenu(
   scope: MedusaContainer,
@@ -41,9 +47,12 @@ export async function resolveMenu(
   channels: string[],
 ): Promise<StoreMenu> {
   const sections: StoreSection[] = [];
-  for (const s of menu.sections) {
-    if (!s.enabled) continue;
-    const target = await resolveTarget(scope, s.target);
+  const enabled = menu.sections.filter((section) => section.enabled);
+  const targets = enabled.map((section) => section.target);
+  if (menu.shop_all) targets.push(menu.shop_all);
+  const resolveTarget = await publicTargets(scope, targets);
+  for (const s of enabled) {
+    const target = resolveTarget(s.target);
     if (!target) continue;
     const eligible = await groupProducts(
       scope,
@@ -78,7 +87,7 @@ export async function resolveMenu(
   return {
     handle: menu.handle,
     title: menu.title,
-    shop_all: menu.shop_all ? await resolveTarget(scope, menu.shop_all) : null,
+    shop_all: menu.shop_all ? resolveTarget(menu.shop_all) : null,
     sections,
   };
 }
