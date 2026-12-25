@@ -1,7 +1,7 @@
 # Medusa Mega Menu
 
 [![CI](https://github.com/abhi1693/medusa-megamenu/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/abhi1693/medusa-megamenu/actions/workflows/ci.yml)
-[![Medusa 2.23.0](https://img.shields.io/badge/Medusa-2.23.0-7c3aed)](https://docs.medusajs.com/)
+[![Medusa 2.25.4](https://img.shields.io/badge/Medusa-2.25.4-7c3aed)](https://docs.medusajs.com/)
 [![Node.js >=22.22.0](https://img.shields.io/badge/Node.js-%E2%89%A522.22.0-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![MIT license](https://img.shields.io/github/license/abhi1693/medusa-megamenu)](LICENSE)
 [![Sponsor](https://img.shields.io/badge/Sponsor-abhi1693-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/abhi1693)
@@ -10,7 +10,7 @@ Headless navigation for Medusa v2, with native Admin editing for menus, category
 
 **Your native catalog remains authoritative.** The plugin stores menu configuration and references existing products, categories and collections. Your storefront owns its routes, rendering and interaction; the plugin does not create catalog records or bundle a menu renderer.
 
-Validated with Medusa **2.23.0**, UI **4.3.0**, React **19.3.1** and Node.js **24**. The package requires Node.js **22.22.0 or newer** and currently declares exact **2.23.0** peers for the Medusa framework, commerce package, Admin SDK and icons. Align the host's installed versions with those peers; support for later versions is not implied.
+Validated with Medusa **2.25.4**, UI **4.3.11**, React **19.3.1** and Node.js **24**. The package requires Node.js **22.22.0 or newer** and declares **^2.25.4** peers for the Medusa framework, commerce package, Admin SDK and icons. Later 2.x releases satisfy the range but are not individually validated.
 
 [Install](#install) · [Capabilities](#capabilities) · [Admin management](#admin-management) · [Storefront integration](#storefront-integration) · [Server guarantees](#catalog-and-access-boundaries)
 
@@ -28,13 +28,19 @@ Validated with Medusa **2.23.0**, UI **4.3.0**, React **19.3.1** and Node.js **2
 
 ## Install
 
-The package has not yet been published to npm. Install a reviewed source revision:
+Install the prebuilt package from npm.
+
+```sh
+npm install @abhi1693/medusa-megamenu@0.0.2
+```
+
+To install from source, pin a reviewed commit.
 
 ```sh
 npm install 'git+https://github.com/abhi1693/medusa-megamenu.git#<commit>'
 ```
 
-The Git dependency runs `prepare` to build the server and Admin extension and include the native migration snapshot. Review and allow the source dependency's build scripts according to your package manager's install-script policy. A reviewed built archive can also be installed with `npm install /path/to/abhi1693-medusa-megamenu-0.0.1.tgz`.
+The Git dependency runs `prepare` to build the server and Admin extension and include the native migration snapshot. Review and allow the source dependency's build scripts according to your package manager's install-script policy. A reviewed built archive can also be installed with `npm install /path/to/abhi1693-medusa-megamenu-0.0.2.tgz`.
 
 Add the plugin to the application's existing `plugins` array in `medusa-config.ts`:
 
