@@ -1,6 +1,6 @@
 {
   "name": "@abhi1693/medusa-megamenu",
-  "version": "0.0.2",
+  "version": "0.1.0",
   "description": "Headless mega menus for Medusa v2 with native Admin editing, catalog groups, ordered products and sales-channel-aware Store APIs",
   "license": "MIT",
   "repository": {
@@ -48,13 +48,13 @@
     "@tanstack/react-query": "^5.107.1"
   },
   "devDependencies": {
-    "@medusajs/cli": "2.25.4",
-    "@medusajs/framework": "2.25.4",
-    "@medusajs/medusa": "2.25.4",
-    "@medusajs/admin-sdk": "2.25.4",
-    "@medusajs/ui": "4.3.11",
-    "@medusajs/icons": "2.25.4",
-    "@medusajs/dashboard": "2.25.4",
+    "@medusajs/cli": "2.25.5",
+    "@medusajs/framework": "2.25.5",
+    "@medusajs/medusa": "2.25.5",
+    "@medusajs/admin-sdk": "2.25.5",
+    "@medusajs/ui": "4.3.12",
+    "@medusajs/icons": "2.25.5",
+    "@medusajs/dashboard": "2.25.5",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "@tanstack/react-query": "5.107.1",
@@ -103,6 +103,15 @@
         ".medusa/server/src/api/middlewares.js",
         ".medusa/server/src/api/store/mega-menus/[handle]/route.js"
       ]
+    }
+  },
+  "overrides": {
+    "@mapbox/node-pre-gyp": {
+      "tar": "8.2.1"
+    },
+    "@rushstack/node-core-library": {
+      "ajv": "8.20.0",
+      "semver": "7.8.6"
     }
   }
 }
