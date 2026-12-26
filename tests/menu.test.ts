@@ -139,6 +139,56 @@ describe("public resolution", () => {
     });
     expect(JSON.stringify(result)).not.toContain("secret");
   });
+  it("looks up each public group type once and preserves configured order across types", async () => {
+    const m = menu();
+    m.sections = [
+      {
+        ...section,
+        target: { type: "category", id: "a" },
+        featured_product_ids: [],
+      },
+      {
+        ...section,
+        key: "second",
+        target: { type: "category", id: "b" },
+        featured_product_ids: [],
+      },
+      {
+        ...section,
+        key: "third",
+        target: { type: "collection", id: "a" },
+        featured_product_ids: [],
+      },
+    ];
+    m.shop_all = { type: "category", id: "a" };
+    const graph = vi.fn(async (q: any) => {
+      if (q.entity === "product_category") {
+        expect(q.filters).toEqual({
+          id: ["a", "b"],
+          is_active: true,
+          is_internal: false,
+        });
+        return {
+          data: [
+            { id: "b", handle: "b", name: "B" },
+            { id: "a", handle: "a", name: "A" },
+          ],
+        };
+      }
+      expect(q.filters).toEqual({ id: ["a"] });
+      return {
+        data: [{ id: "a", handle: "collection-a", title: "Collection A" }],
+      };
+    });
+    const result = await resolveMenu(scopeFor(graph), m, ["sc_1"]);
+    expect(graph).toHaveBeenCalledTimes(2);
+    expect(result.sections.map((s) => s.view_all.label)).toEqual([
+      "A",
+      "B",
+      "Collection A",
+    ]);
+    expect(result.shop_all?.label).toBe("A");
+  });
   it("drops deleted/private groups, disabled sections and disabled tiles", async () => {
     const m = menu();
     m.sections.push({ ...section, key: "disabled", enabled: false });
